@@ -11,16 +11,16 @@
 ### Model Performance
 - **Evaluation Metric:** Accuracy, Precision, Recall, F1-score (primary); MSE and R² reported on predicted probabilities for completeness.
 - **Performance Score:**
-  - Accuracy: 0.9677
-  - Precision: 0.9412
-  - Recall: 1.0000
-  - F1-score: 0.9697
-  - MSE (proba): 0.0397
-  - R2 (proba): 0.8410
+  - Accuracy: 0.9344
+  - Precision: 0.9355
+  - Recall: 0.9355
+  - F1-score: 0.9355
+  - MSE (proba): 0.0588
+  - R2 (proba): 0.7648
 - **Cross-Validation Score:** CV Accuracy Mean: 0.9006, CV Accuracy Std: 0.0636
 
 ### Evaluation Methodology
-- **Data Split:** 70/15/15 train/validation/test using stratified splits. The validation set is used for tuning; the test set is held for final evaluation.
+- **Data Split:** 70% train and 30% test.
 - **Evaluation Metrics:**
   - **Accuracy:** overall correctness; easy to interpret when classes are balanced.
   - **Precision / Recall / F1-score:** give insight into false positive vs false negative trade-offs; F1 is useful when class balance is uncertain.
