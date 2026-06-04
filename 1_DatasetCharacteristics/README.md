@@ -5,20 +5,18 @@
 ## Dataset Information
 
 ### Dataset Source
-- **Dataset Link:** https://www.kaggle.com/datasets/yamaerenay/spotify-dataset-19212020-600k-tracks?select=tracks.csv
-- **Dataset Owner/Contact:** Public Kaggle dataset by user `yamaerenay`
-- **Project Dataset Scope:** This project analyzes a curated subset (`songs_dataset.csv`) derived from the source dataset, resulting in 202 labeled tracks used for mood classification.
+- **Dataset Link:** https://huggingface.co/datasets/polinato/songs_mood
+- **Dataset Owner/Contact:** Public Kaggle dataset by user `yamaerenay` with added mood labels
+- **Project Dataset Scope:** This project analyzes a combined mood dataset (`more_mood_dataset.csv`) derived from the source tracks, resulting in 375 matched tracks with multilabel mood flags.
 
 ### Dataset Characteristics
-- **Number of Observations:** 202 tracks
-- **Number of Features:** 21 features
+- **Number of Observations:** 375 tracks
+- **Number of Features:** 28 features
 
-### Target Variable/Label
-- **Label Name:** `label`
-- **Label Type:** Classification (binary)
-- **Label Description:** Song mood class used to predict whether a track is perceived as happy or sad.
-- **Label Values:** `happy`, `sad`
-- **Label Distribution:** `happy`: 103 tracks (~51.0%), `sad`: 99 tracks (~49.0%)
+### Target Variables/Labels
+- **Label Type:** Multilabel classification using binary mood flags
+- **Mood Columns:** `happy`, `energetic`, `sad`, `inspirational`, `angry`, `cozy`, `romantic`
+- **Mood Counts:** `happy`: 97, `energetic`: 69, `sad`: 69, `inspirational`: 71, `angry`: 29, `cozy`: 21, `romantic`: 42
 
 ### Feature Description
 - **Track metadata:** `id`, `name`, `artists`, `id_artists`, `release_date` identify tracks and artists and provide release year context.
@@ -26,7 +24,7 @@
 - **Content flags:** `explicit` indicates whether a track is marked explicit.
 - **Core audio features:** `danceability`, `energy`, `valence`, `acousticness`, `speechiness`, `instrumentalness`, `liveness`, `tempo`, `loudness` capture musical characteristics from Spotify.
 - **Music theory fields:** `key`, `mode`, `time_signature` describe tonal and rhythmic structure.
-- **Target column:** `label` is the supervised mood class.
+- **Mood flag columns:** the dataset includes one-hot style binary columns for mood membership.
 
 ## Exploratory Data Analysis
 
@@ -40,8 +38,9 @@ The exploratory data analysis is conducted in the [exploratory_data_analysis.ipy
 - Data quality assessment
 
 ### Key Findings
-- No missing values were found in any of the 21 columns.
-- The class distribution is close to balanced (`happy`: 103, `sad`: 99), reducing class imbalance risk.
-- Popularity statistics are similar between classes (mean popularity: `happy` 72.63 vs `sad` 71.82), suggesting track popularity is not strongly associated with mood labels.
-- Repeated artists exist (e.g., Billie Eilish appears 7 times), which may introduce artist-representation bias.
+- No missing values were found in any of the 28 columns.
+- The combined mood dataset contains 375 matched tracks with multilabel binary flags for mood membership.
+- Mood counts are: `happy` 97, `energetic` 69, `sad` 69, `inspirational` 71, `angry` 29, `cozy` 21, `romantic` 42.
+- Some songs appear in more than one mood category, so labels are not mutually exclusive.
+- Repeated artists may still introduce artist-representation bias.
 - Correlation analysis was performed across key audio features (`danceability`, `energy`, `valence`, `acousticness`, `tempo`, `loudness`, `speechiness`, `instrumentalness`, `liveness`) to support feature selection and modeling.
