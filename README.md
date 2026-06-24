@@ -13,20 +13,20 @@ Classification
 ### Results Summary
 
 #### Best Model Performance
-- **Best Model:** [Name and type of the best-performing model"]
-- **Evaluation Metric:** [Primary metric used, e.g., Accuracy, F1-Score, MSE, MAE]
-- **Final Performance:** [Best score achieved, e.g., 95% accuracy, F1-score of 0.87, MSE of 0.12]
+- **Best Model:** Logistic Regression (baseline model)
+- **Evaluation Metric:** Accuracy (primary); Precision/Recall/F1 also reported
+- **Final Performance:** Test Accuracy = 0.9344 (93.44%); Cross-Validation Accuracy Mean = 0.9006 (std 0.0636)
 
 #### Model Comparison
-- **Baseline Performance:** [Baseline model performance for comparison]
-- **Improvement Over Baseline:** [Quantitative improvement, e.g., "+12% accuracy", "25% reduction in MSE"]
-- **Best Alternative Model:** [Second-best model and its performance]
+- **Baseline Performance:** Logistic Regression — Test Accuracy 93.44% (CV mean 90.06% ± 6.36%)
+- **Improvement Over Baseline:** The Random Forest (binary happy/sad) model achieved 87.88% accuracy on the test set, i.e. about -5.56 percentage points compared to the baseline.
+- **Best Alternative Model:** Random Forest (2-moods) — Test Accuracy 0.8788 (classification report and per-class F1-scores available in 3_Model/random_forest_2moods.ipynb)
 
 #### Key Insights
-- **Most Important Features:** [Top 3-5 features that drive model performance]
-- **Model Strengths:** [What the model does well]
-- **Model Limitations:** [Known limitations and failure cases]
-- **Business Impact:** [Practical implications of the model performance]
+- **Most Important Features:** `valence` (0.245), `acousticness` (0.134), `energy` (0.121), `danceability` (0.116), `speechiness` (0.099) — impurity-based importances from the Random Forest (see 3_Model/random_forest_2moods.ipynb)
+- **Model Strengths:** Logistic Regression provides a strong, interpretable baseline with high test accuracy; Random Forest captures non-linear interactions and supplies feature importance rankings.
+- **Model Limitations:** Relatively small / localized dataset and limited test set size; potential class imbalance and overfitting risk; audio features alone may miss lyrical or contextual mood cues; impurity-based feature importances can be biased for some feature types.
+- **Business Impact:** Models can automate mood tagging and support playlist classification or recommendation; baseline logistic regression is sufficiently accurate for exploratory use, but for production-grade deployment we recommend validating on a larger, more diverse dataset and adding contextual features (lyrics, metadata).
 
 ## Documentation
 
